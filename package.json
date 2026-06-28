@@ -1,6 +1,6 @@
 {
   "name": "delete-link-and-file",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Delete internal links and their target files with context menu and hotkeys.",
   "main": "main.js",
   "scripts": {

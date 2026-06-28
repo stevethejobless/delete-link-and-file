@@ -104,8 +104,8 @@ export default class DeleteLinkAndFilePlugin extends Plugin {
         const lineText = editor.getLine(cursor.line);
         const ch = cursor.ch;
 
-        // Find all Wikilinks: [[Target]] or [[Target|Alias]]
-        const wikiRegex = /\[\[([^\]]+)\]\]/g;
+        // Find all Wikilinks: [[Target]] or [[Target|Alias]] (optionally embedded: ![[Target]])
+        const wikiRegex = /!?\[\[([^\]]+)\]\]/g;
         let match;
         while ((match = wikiRegex.exec(lineText)) !== null) {
             const start = match.index;
@@ -139,8 +139,8 @@ export default class DeleteLinkAndFilePlugin extends Plugin {
             }
         }
 
-        // Find all Markdown links: [Alias](Target)
-        const mdRegex = /\[([^\]]*)\]\(([^)]+)\)/g;
+        // Find all Markdown links: [Alias](Target) (optionally embedded: ![Alias](Target))
+        const mdRegex = /!?\[([^\]]*)\]\(([^)]+)\)/g;
         while ((match = mdRegex.exec(lineText)) !== null) {
             const start = match.index;
             const end = mdRegex.lastIndex;

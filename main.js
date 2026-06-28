@@ -97,7 +97,7 @@ var DeleteLinkAndFilePlugin = class extends import_obsidian.Plugin {
     const cursor = editor.getCursor();
     const lineText = editor.getLine(cursor.line);
     const ch = cursor.ch;
-    const wikiRegex = /\[\[([^\]]+)\]\]/g;
+    const wikiRegex = /!?\[\[([^\]]+)\]\]/g;
     let match;
     while ((match = wikiRegex.exec(lineText)) !== null) {
       const start = match.index;
@@ -127,7 +127,7 @@ var DeleteLinkAndFilePlugin = class extends import_obsidian.Plugin {
         };
       }
     }
-    const mdRegex = /\[([^\]]*)\]\(([^)]+)\)/g;
+    const mdRegex = /!?\[([^\]]*)\]\(([^)]+)\)/g;
     while ((match = mdRegex.exec(lineText)) !== null) {
       const start = match.index;
       const end = mdRegex.lastIndex;

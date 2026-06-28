@@ -1,7 +1,7 @@
 {
   "id": "delete-link-and-file",
   "name": "Delete Link and File",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "0.15.0",
   "description": "Right click on internal links to delete the link itself or delete both the link and the linked file.",
   "author": "Aravind",
