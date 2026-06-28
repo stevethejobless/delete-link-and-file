@@ -1,0 +1,6 @@
+.delete-link-and-file-danger {
+    color: var(--text-error) !important;
+}
+.delete-link-and-file-danger .menu-item-icon {
+    color: var(--text-error) !important;
+}
